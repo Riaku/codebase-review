@@ -32,7 +32,7 @@ pointed at `SKILL.md`.
 
 **Installing from an archive.** The installer also accepts a direct download URL
 to a `.zip`, `.tar`, `.tar.gz`, `.tgz` or a bare `SKILL.md` — the path for a
-release asset, a mirror, or an offline machine. This skill is 671 files (601
+release asset, a mirror, or an offline machine. This skill is 673 files (603
 items plus the manifests, references, scripts and templates), which fits within
 the default 1,000-file archive limit.
 

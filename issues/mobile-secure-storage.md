@@ -9,6 +9,6 @@ domains: [mobile]
 
 **Why:** Rooted or backed-up devices expose world-readable storage, handing attackers live session tokens and personal data.
 
-**Detect:** grep `SharedPreferences`, `UserDefaults`, `localStorage` near `token`, `password`, `api_key`; check for `kSecAttrAccessible` / `EncryptedSharedPreferences` usage.
+**Detect:** grep `SharedPreferences`, `UserDefaults`, `localStorage` near `token`, `password`, `api_key`; check for `kSecAttrAccessible` (`*ThisDeviceOnly` for secrets) / `EncryptedSharedPreferences`; check `AndroidManifest.xml` for `android:allowBackup="true"` (or missing `android:allowBackup="false"` / `dataExtractionRules`) and iOS sensitive files missing `isExcludedFromBackup`.
 
-**References:** OWASP MASVS-STORAGE-1, CWE-922, CWE-312, NIST SP 800-63B
+**References:** OWASP MASVS-STORAGE-1, OWASP MASVS-STORAGE-2, CWE-922, CWE-312, NIST SP 800-63B

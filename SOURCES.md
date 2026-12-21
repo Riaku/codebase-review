@@ -29,19 +29,30 @@ here. Credit for the seed list and the taxonomy's shape comes first.
 | OWASP Top 10 (2021) — https://owasp.org/Top10/ | web control anchors; per-control carriers in `references/owasp-top10-map.md` |
 | OWASP API Security Top 10 (2023) — https://owasp.org/API-Security/editions/2023/en/0x11-t10/ | API-specific control anchors |
 | OWASP Top 10 for LLM Applications (2025) — https://genai.owasp.org/llm-top-10/ | LLM, RAG and agent control anchors |
+| OWASP Top 10 for Agentic Applications & AI Agent Security Cheat Sheet — https://genai.owasp.org/ | agentic tool authz, memory isolation, loop bounds, HITL approval |
+| OWASP Top 10 CI/CD Security Risks — https://owasp.org/www-project-top-10-ci-cd-security-risks/ | pipeline flow control, workflow token permissions, credential scoping, artifact integrity |
+| OWASP Non-Human Identities (NHI) Top 10 — https://owasp.org/www-project-non-human-identities-top-10/ | workload identity federation, service-account scoping, credential lifecycle |
+| OWASP Kubernetes Top 10 & NSA/CISA Kubernetes Hardening Guide — https://owasp.org/www-project-kubernetes-top-ten/ | K8s pod security, RBAC, admission policies, secrets, network segmentation |
+| OWASP MASVS & MASTG — https://mas.owasp.org/ | mobile storage, backup exclusion, crypto, auth, IPC, and tamper-resilience rules |
 | OWASP WSTG | detect-methodology; conf/athz items |
 | OWASP Cheat Sheet Series | prescriptive wording across items |
 | MITRE CWE — https://cwe.mitre.org/ | weakness taxonomy; per-item CWE references |
 | NIST SP 800-53 Rev 5 — https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final | control references for access control, audit, integrity and crypto items |
+| NIST SP 800-63B (Digital Identity Guidelines) — https://pages.nist.gov/800-63-3/sp800-63b.html | password blocklists, MFA, session lifetime, and recovery rules |
+| NIST SP 800-218 (SSDF) — https://csrc.nist.gov/Projects/ssdf | secure build, review, testing, and supply-chain practices |
+| NIST SP 800-161r1 | supply-chain risk management |
+| IETF RFC 9700 (OAuth 2.0 Security Best Current Practice) — https://datatracker.ietf.org/doc/html/rfc9700 | PKCE for all clients, exact redirect URIs, mix-up defense, token rotation |
+| Mozilla Web Security Guidelines & Server-Side TLS — https://infosec.mozilla.org/guidelines/web_security | TLS profiles, HSTS, headers, cookies, and plaintext refusal |
+| SEI CERT Coding Standards (C, C++, Java) — https://wiki.sei.cmu.edu/confluence/display/seccode | memory safety, integer overflow, concurrency, format strings, and FFI rules |
 | CIS Benchmarks / CIS Controls — https://www.cisecurity.org/cis-benchmarks | host and platform hardening baselines |
 | PCI DSS v4.0 — https://www.pcisecuritystandards.org/ | payment-card scope, storage and transmission rules |
 | GDPR — https://gdpr-info.eu/ | privacy items: purpose limitation, data minimisation, retention |
 | SANS Top 25 Most Dangerous Software Errors | correctness-pitfalls severity weighting |
-| NIST SP 800-161r1 | supply-chain risk management |
 | SLSA (slsa.dev) | build provenance, hermetic builds |
-| OpenSSF Scorecard | repo-hygiene items (branch protection, pinned actions, fuzzing) |
+| OpenSSF (Scorecard & Concise Guide for Developing More Secure Software) — https://openssf.org/ | repo-hygiene, dependency, and build-security items |
 | MITRE ATT&CK (incl. Cloud matrix) | container escape, cloud/Kubernetes privilege escalation, runtime threat detection |
 | AWS Well-Architected Security Pillar | cloud-network / deployment items |
+| Google SRE Book & SRE Workbook — https://sre.google/books/ | reliability, overload/backpressure, probes, SLOs, and safe rollouts |
 | Salesforce policy_sentry | IAM least-privilege, dangerous-policy items |
 | Prowler | CSPM detect patterns |
 | open-guides/og-aws | backup/ops gotchas |
