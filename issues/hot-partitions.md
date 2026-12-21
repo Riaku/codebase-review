@@ -5,11 +5,11 @@ domains: [data]
 
 # Hot Partitions
 
-**MUST** distribute write load across partitions or shards so no single partition absorbs a disproportionate share of traffic.
+**MUST** distribute write load across distributed shards or write-saturated partitions so no single shard/partition absorbs a disproportionate share of traffic.
 
-**Why:** A partition keyed on a monotonic value like today's date sends every current write to the single newest partition — same server, same WAL, same buffer pool — saturating that partition's throughput and lock contention while the older ones idle; spreading writes across machines is a separate sharding decision that Postgres partitioning does not make for you.
+**Why:** In distributed datastores (DynamoDB, Cassandra, sharded Postgres) or write-saturated tables, keying on a monotonic value like today's date sends every current write to one node/partition while others idle. (For single-node Postgres retention, `PARTITION BY RANGE (ts)` is standard until write contention justifies hash sub-partitioning.)
 
-**Detect:** Look for shard keys built from `CURRENT_DATE`, timestamps, or auto-increment IDs used directly as the partition key; check DDL for `PARTITION BY RANGE (created_at)` with no salting and per-partition write metrics for skew.
+**Detect:** Look for distributed shard/partition keys built solely from `CURRENT_DATE`, timestamps, or auto-increment IDs with no salting/hash sub-partitioning on high-write tables, and check per-partition write metrics for skew.
 
 **Bad:**
 ```sql
