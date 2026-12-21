@@ -17,7 +17,7 @@ MUST NOT, SHOULD, SHOULD NOT and MAY, defined in RFC 2119 and RFC 8174.
 | `bundles/<name>.md` | Generated. Never committed. See [Generated artifacts](#generated-artifacts). |
 | `references/` | Long-form material: tooling catalog, ATT&CK map, platform notes, severity rubric, traversal model. |
 | `templates/` | Sub-agent prompt and review report. |
-| `scripts/` | `gen_artifacts.py` (generator and format gate), `check_generated.py` (CI gate), `category_slugs.py` (category membership and return-coverage check), `check_links.py` (link probe). |
+| `scripts/` | `gen_artifacts.py` (generator, compact/chunked dispatch planner, format gate), `check_generated.py` (CI gate), `category_slugs.py` (membership & coverage check), `triage.py` (repo triage & tool probe), `prescan.py` (optional deterministic pre-scan), `merge_findings.py` (JSONL merge & report renderer), `check_links.py` (link probe), `test_scripts.py` (stdlib unit tests). |
 
 ## Item format
 
@@ -112,20 +112,25 @@ Running an installer inside the working tree writes `.agents/` and
 
 ## Findings format
 
-A sub-agent returns one JSON object per line: `slug`, `verdict`, `severity`,
-`evidence`, `recommendation`. Lines, not an array, so a truncated reply still
-delivers what it finished.
+A sub-agent (or `scripts/prescan.py`) returns one JSON object per line:
+- `fail` / `needs-human`: `slug`, `verdict`, `severity`, `evidence`, `recommendation` (and optional `by`).
+- `pass` / `not-applicable`: compact `{"slug": "...", "verdict": "pass|not-applicable"}` (optional `by`).
+
+Lines, not an array, so a truncated reply still delivers what it finished.
 
 - You MUST NOT commit findings. The payload is a transport format between a
-  sub-agent and its caller; the deliverable is the Markdown report.
-- Before you merge a return, check it against the category it claims to cover:
-  `python3 scripts/category_slugs.py <category> --check <findings.jsonl>`. Exit 0
-  means every owned slug came back; exit 1 names what is missing or unknown. The
-  script reads membership through `gen_artifacts.read_item`, the generator's own
-  reader, so the two cannot disagree about who belongs where.
-- A slug that did not come back MUST appear in the report as `needs-human` — "not
-  reported by sub-agent". A partial return parses cleanly, so nothing else catches
-  it.
+  sub-agent/script and its caller; the deliverable is the Markdown report.
+- Before you merge a return, check it against the category or dispatch chunk it
+  claims to cover:
+  `python3 scripts/category_slugs.py <category> --check <findings.jsonl>` or
+  `python3 scripts/category_slugs.py --manifest bundles/dispatch-plan.json --chunk <id> --check <findings.jsonl>`.
+  Exit 0 means every owned slug came back; exit 1 names what is missing or
+  unknown. The script reads membership through `gen_artifacts.read_item`, the
+  generator's own reader, so the two cannot disagree about who belongs where.
+- `python3 scripts/merge_findings.py` merges JSONL inputs deterministically,
+  dedupes by `file:line`, flags severity conflicts, and converts any missing
+  slug into `needs-human` — `"not reported by sub-agent"`. A partial return
+  parses cleanly, so nothing else catches it.
 
 ## Gate
 
