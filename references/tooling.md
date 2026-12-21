@@ -7,6 +7,17 @@ step. This list is advisory, not exhaustive;
 presence of a tool does not imply endorsement, and any tool may be
 substituted with an equivalent from the same class.
 
+## Tooling Requirements & Auto-Detection
+
+| Layer | Requirement | Behaviour |
+|---|---|---|
+| Core checklist (`SKILL.md`, `issues/`) | None | Works by hand or in any agent harness with zero scripts. |
+| Orchestration (`scripts/triage.py`, `gen_artifacts.py`, `category_slugs.py`, `merge_findings.py`) | Python 3.10+ stdlib | Zero third-party packages required. |
+| Optional pre-scan (`scripts/prescan.py`) | Python 3.10+ stdlib (+ pre-existing scanners on `PATH`) | Opt-in. Runs high-confidence stdlib config checks (`ci-action-pinning`, `env-in-gitignore`, `mutable-image-tag-pinning`, `non-root-containers`, `lockfiles`) and, when `--tools auto` is passed, invokes already-installed `gitleaks` / `trivy` in read-only mode. Never installs packages or downloads binaries; any tool not on `PATH` is skipped and those items remain in the LLM sub-agent bundles. |
+
+Run `python3 scripts/triage.py <repo>` to see which curated scanners below are
+already available on `PATH` in the current environment.
+
 ## Static analysis (SAST)
 
 | Tool | Class | What it checks |
