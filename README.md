@@ -33,7 +33,7 @@ pointed at `SKILL.md`.
 **Installing from an archive.** The installer also accepts a direct download URL
 to a `.zip`, `.tar`, `.tar.gz`, `.tgz` or a bare `SKILL.md` — the path for a
 release asset, a mirror, or an offline machine. Its extractor refuses archives
-with more than 1,000 files by default, and this skill is 1,089 (1,023 items plus
+with more than 1,000 files by default, and this skill is 1,102 (1,032 items plus
 the manifests, references, scripts and templates), so that path needs the limit
 raised:
 
@@ -77,11 +77,17 @@ phases yourself, since everything is plain Markdown.
   MITRE ATT&CK mapping, platform-hosting notes, the severity rubric and the
   tree-traversal guide.
 - `templates/` — sub-agent prompt and review-report templates.
-- `scripts/` — the generator and the checks. There is no data file: an item's
-  category and domain membership lives in its own frontmatter.
+- `scripts/` — stdlib-only Python helpers: `triage.py` (detect domains,
+  categories, and installed scanners), `prescan.py` (optional read-only stdlib
+  config checks + pre-existing `gitleaks`/`trivy` wrappers), `gen_artifacts.py`
+  (full or compact/deduped/chunked bundles + `--depth quick|standard|deep`),
+  `category_slugs.py` (coverage gate), `merge_findings.py` (deterministic JSONL
+  merge and report rendering), and `check_generated.py` (repo CI gate).
 
 `bundles/` is **generated on demand and not committed** — run
-`python3 scripts/gen_artifacts.py` when you want whole categories in one read.
+`python3 scripts/gen_artifacts.py` (or with `--compact --dedupe --max-items 30`)
+when you want category bundles in one read. All scripts use Python 3 stdlib only
+and are optional: the checklist still works without Python or external scanners.
 `issues/`, `categories/` and `domains/` are authored end to end — no item
 carries a nav footer, no category carries an item list.
 
