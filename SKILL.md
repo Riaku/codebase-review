@@ -155,7 +155,7 @@ selecting that domain picks the category up through its stack quick-map.
 |---|---|
 | [ai-llm](categories/ai-llm.md) | [backend](domains/backend.md), [data](domains/data.md), [governance](domains/governance.md) |
 | [api-design](categories/api-design.md) | [backend](domains/backend.md) |
-| [authentication](categories/authentication.md) | [backend](domains/backend.md), [governance](domains/governance.md), [iot-embedded](domains/iot-embedded.md), [mobile](domains/mobile.md) |
+| [authentication](categories/authentication.md) | [backend](domains/backend.md), [mobile](domains/mobile.md) |
 | [authorization-access-control](categories/authorization-access-control.md) | [backend](domains/backend.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md) |
 | [cloud-network](categories/cloud-network.md) | [backend](domains/backend.md), [infrastructure](domains/infrastructure.md) |
 | [compliance-privacy](categories/compliance-privacy.md) | [backend](domains/backend.md), [data](domains/data.md), [frontend](domains/frontend.md), [governance](domains/governance.md), [government-compliance](domains/government-compliance.md), [mobile](domains/mobile.md) |
@@ -171,7 +171,7 @@ selecting that domain picks the category up through its stack quick-map.
 | [security-practices](categories/security-practices.md) | [backend](domains/backend.md), [governance](domains/governance.md) |
 | [supply-chain](categories/supply-chain.md) | [backend](domains/backend.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md), [iot-embedded](domains/iot-embedded.md) |
 | [testing-strategy](categories/testing-strategy.md) | [backend](domains/backend.md), [data](domains/data.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md) |
-| [third-party-integrations](categories/third-party-integrations.md) | [backend](domains/backend.md), [governance](domains/governance.md) |
+| [third-party-integrations](categories/third-party-integrations.md) | [backend](domains/backend.md) |
 | [web-api-security](categories/web-api-security.md) | [backend](domains/backend.md), [frontend](domains/frontend.md), [infrastructure](domains/infrastructure.md) |
 | [web-client-security](categories/web-client-security.md) | [backend](domains/backend.md), [frontend](domains/frontend.md) |
 | [data-pipelines](categories/data-pipelines.md) | [data](domains/data.md) |

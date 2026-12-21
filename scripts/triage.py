@@ -90,7 +90,6 @@ DOMAIN_BASE_CATEGORIES: dict[str, list[str]] = {
     ],
     "iot-embedded": [
         "iot-embedded",
-        "authentication",
         "secrets-crypto",
         "supply-chain",
     ],
