@@ -14,6 +14,8 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 import category_slugs
 import gen_artifacts
 import merge_findings
+import prescan
+import triage
 
 
 class TestGenArtifacts(unittest.TestCase):
@@ -145,6 +147,50 @@ class TestMergeFindings(unittest.TestCase):
         self.assertIn("Severity conflict: high vs medium", report)
         self.assertIn("**csrf-protection**", report)
         self.assertIn("`bogus-slug`", report)
+
+
+class TestTriageAndPrescan(unittest.TestCase):
+    def test_triage_detects_domains_and_categories(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "package.json").write_text(
+                '{"dependencies": {"express": "4.0.0", "react": "18.0.0"}}',
+                encoding="utf-8",
+            )
+            wf_dir = repo / ".github" / "workflows"
+            wf_dir.mkdir(parents=True)
+            (wf_dir / "ci.yml").write_text("name: ci\n", encoding="utf-8")
+            (repo / "Dockerfile").write_text("FROM node:20\nUSER node\n", encoding="utf-8")
+
+            res = triage.triage_repo(repo)
+            self.assertIn("backend", res["domains"])
+            self.assertIn("frontend", res["domains"])
+            self.assertIn("infrastructure", res["domains"])
+            self.assertIn("cicd-pipeline-security", res["categories"])
+            self.assertIn("containers-k8s", res["categories"])
+            self.assertIn("available", res["tools"])
+
+    def test_prescan_stdlib_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            wf_dir = repo / ".github" / "workflows"
+            wf_dir.mkdir(parents=True)
+            (wf_dir / "ci.yml").write_text(
+                "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n",
+                encoding="utf-8",
+            )
+            (repo / "Dockerfile").write_text(
+                "FROM python:latest\nCMD [\"python3\"]\n",
+                encoding="utf-8",
+            )
+            (repo / "package.json").write_text('{"name": "demo"}', encoding="utf-8")
+
+            records = prescan.run_prescan(repo, tools_arg="none", include_stdlib=True)
+            by_slug = {r["slug"]: r for r in records}
+            self.assertEqual(by_slug["ci-action-pinning"]["verdict"], "fail")
+            self.assertEqual(by_slug["mutable-image-tag-pinning"]["verdict"], "fail")
+            self.assertEqual(by_slug["non-root-containers"]["verdict"], "fail")
+            self.assertEqual(by_slug["lockfiles"]["verdict"], "fail")
 
 
 if __name__ == "__main__":
