@@ -8,7 +8,7 @@ that would prevent it, and strengthened when several items cover different layer
 the test that proves it, and the detection that catches it in production.
 
 Versions tracked: **OWASP Top 10 (2021)**, **OWASP API Security Top 10 (2023)**,
-**OWASP Top 10 for LLM Applications (2025)**. Item count: 998. Last verified: 2026-10-27.
+**OWASP Top 10 for LLM Applications (2025)**. Item count: 601. Last verified: 2026-12-21.
 
 ## OWASP Top 10 (2021)
 
@@ -18,7 +18,7 @@ Versions tracked: **OWASP Top 10 (2021)**, **OWASP API Security Top 10 (2023)**,
 
 ### A02:2021 Cryptographic Failures — MUST
 
-`crypto-inventory` · `encryption-at-rest` · `jwt-algorithm-confusion` · `bcrypt-argon2` · `hsts`
+`encryption-at-rest` · `jwt-algorithm-confusion` · `bcrypt-argon2` · `hsts`
 
 ### A03:2021 Injection — MUST
 
@@ -26,13 +26,13 @@ Versions tracked: **OWASP Top 10 (2021)**, **OWASP API Security Top 10 (2023)**,
 
 ### A04:2021 Insecure Design — MUST
 
-`threat-modeling` · `secure-by-design` · `abuse-case-per-feature` · `security-requirements-explicit` · `fail-secure-configuration` · `business-logic-bypass`
+`fail-secure-configuration` · `business-logic-bypass`
 
-Citations for this control previously landed on cache and rate-limit items; the design-time carriers above now cite it directly.
+Process-only design items (threat modeling, abuse cases) were pruned as non-codebase; the remaining code-level carriers above enforce fail-secure defaults and business-logic invariants.
 
 ### A05:2021 Security Misconfiguration — MUST
 
-`debug-mode-in-production` · `security-headers` · `cors` · `content-security-policy` · `open-directory-listing` · `cspm-continuous-scanning`
+`sensitive-endpoint-exposure` · `security-headers` · `cors` · `content-security-policy` · `open-directory-listing`
 
 ### A06:2021 Vulnerable and Outdated Components — MUST
 
@@ -50,19 +50,19 @@ The application half (deserialization, dependency confusion) was cited; the buil
 
 ### A09:2021 Security Logging and Monitoring Failures — MUST
 
-`audit-logs` · `k8s-api-audit-logging` · `management-plane-activity-alerting` · `detection-log-source-liveness` · `alert-delivery-verification` · `runtime-threat-detection` · `object-level-data-access-logging`
+`audit-logs` · `k8s-api-audit-logging` · `management-plane-activity-alerting` · `runtime-threat-detection` · `object-level-data-access-logging`
 
 No primary logging or alerting item cited this control before; the two items that did were about cache write policy and cost alarms.
 
 ### A10:2021 Server-Side Request Forgery — MUST
 
-`ssrf` · `egress-control` · `cloud-metadata-endpoint` · `dns-rebinding`
+`ssrf` · `egress-control` · `metadata-endpoint-credential-theft` · `dns-rebinding`
 
 ## OWASP API Security Top 10 (2023)
 
 ### API1:2023 Broken Object Level Authorization — MUST
 
-`idor` · `object-authz-beyond-spec` · `spec-derived-bola-tests` · `tenant-id-spoofing-api-boundary`
+`idor` · `spec-derived-bola-tests` · `tenant-id-spoofing-api-boundary`
 
 ### API2:2023 Broken Authentication — MUST
 
@@ -86,51 +86,51 @@ No item is titled after this control; the route-level default-deny rule in the f
 
 ### API6:2023 Unrestricted Access to Sensitive Business Flows — MUST
 
-`business-logic-bypass` · `bot-protection` · `fraud-structural-invariants` · `push-bombing-defense`
+`business-logic-bypass` · `bot-protection` · `push-bombing-defense`
 
 ### API7:2023 Server Side Request Forgery — MUST
 
-`ssrf` · `dns-rebinding` · `cloud-metadata-endpoint`
+`ssrf` · `dns-rebinding` · `metadata-endpoint-credential-theft`
 
 ### API8:2023 Security Misconfiguration — MUST
 
-`cors` · `security-headers` · `debug-mode-in-production` · `generic-error-responses`
+`cors` · `security-headers` · `sensitive-endpoint-exposure` · `generic-error-responses`
 
 ### API9:2023 Improper Inventory Management — MUST
 
-`openapi-specs` · `openapi-implementation-drift-check` · `api-version-retirement` · `input-entry-point-inventory` · `attack-surface-management`
+`openapi-specs` · `contract-testing`
 
 ### API10:2023 Unsafe Consumption of APIs — MUST
 
-`third-party-response-validation` · `webhook-signature-verification` · `webhook-replay-protection` · `payment-webhook-reconciliation`
+`third-party-response-validation` · `webhook-signature-verification`
 
 ## OWASP Top 10 for LLM Applications (2025)
 
 ### LLM01:2025 Prompt Injection — MUST
 
-`prompt-injection` · `tool-argument-injection` · `eval-outcome-classification`
+`prompt-injection` · `tool-argument-injection` · `evals`
 
 ### LLM02:2025 Sensitive Information Disclosure — MUST
 
-`llm-api-pii-redaction` · `training-data-reconstruction` · `embedding-inversion-vector-stores` · `synthetic-data-memorisation-checks`
+`llm-api-pii-redaction` · `training-data-trust-boundary` · `embedding-inversion-vector-stores`
 
 ### LLM03:2025 Supply Chain — MUST
 
-`ai-third-party-components` · `model-artifact-integrity` · `mcp-plugin-trust` · `hallucinated-packages` · `model-version-pinning`
+`model-artifact-integrity` · `mcp-plugin-trust` · `model-version-pinning`
 
 Weight-level tampering is covered only through artifact integrity and version pinning, not by a rule about backdoored weights.
 
 ### LLM04:2025 Data and Model Poisoning — MUST
 
-`training-data-trust-boundary` · `rag-poisoning` · `codegen-corpus-security-vetting`
+`training-data-trust-boundary` · `rag-poisoning`
 
 ### LLM05:2025 Improper Output Handling — MUST
 
-`llm-output-untrusted` · `output-filter-bypass` · `agent-output-trust-per-hop`
+`llm-output-untrusted`
 
 ### LLM06:2025 Excessive Agency — MUST
 
-`agent-tool-authorization` · `agent-tool-call-value-authorization` · `agent-hitl-approval` · `unattended-agent-automation-governance`
+`agent-tool-authorization` · `agent-hitl-approval` · `unattended-agent-automation-governance`
 
 ### LLM07:2025 System Prompt Leakage — SHOULD
 
@@ -140,7 +140,7 @@ One item, SHOULD-strength: it governs what may be placed in a prompt, not whethe
 
 ### LLM08:2025 Vector and Embedding Weaknesses — MUST
 
-`vector-retrieval-authorization` · `embedding-inversion-vector-stores` · `rag-poisoning` · `agent-memory-isolation`
+`vector-retrieval-authorization` · `embedding-inversion-vector-stores` · `rag-poisoning`
 
 Retrieval-time authorization (`vector-retrieval-authorization`) was the missing half; the item was added with this map.
 
@@ -152,9 +152,9 @@ No item covered this control before (`llm-answer-grounding`, added with this map
 
 ### LLM10:2025 Unbounded Consumption — MUST
 
-`llm-denial-of-wallet` · `model-extraction-throttling` · `context-windows`
+`llm-denial-of-wallet` · `context-windows`
 
-Spend and context limits were covered; model extraction through the inference API (`model-extraction-throttling`, added with this map) was not.
+Spend and context limits are covered at the code level; inference-API model extraction throttling is an operational/gateway control outside static codebase scope.
 
 ## Soft spots
 
@@ -167,9 +167,8 @@ Spend and context limits were covered; model extraction through the inference AP
 - **LLM03 weights.** Provenance and pinning catch substitution, but a backdoored first-party
   fine-tune is only caught by evaluation, and no item requires adversarial evaluation of a model
   before promotion.
-- **API inventory.** `openapi-specs` and `openapi-implementation-drift-check` cover the declared
-  surface; nothing enumerates endpoints that never made it into a spec, beyond
-  `input-entry-point-inventory`.
+- **API inventory.** `openapi-specs` and `contract-testing` cover the declared
+  surface; nothing in the catalog enumerates shadow endpoints that never made it into a spec.
 
 ## Maintaining this map
 
