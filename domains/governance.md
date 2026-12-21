@@ -5,8 +5,8 @@ Privacy, compliance-adjacent code, AI features, payments.
 ## Detection signals
 
 - PII handling: user profile models, export/delete endpoints, cookies
-- Payment SDKs (stripe, braintree, adyen) or billing code
-- LLM API usage (openai, anthropic, ollama, langchain), vector stores
+- Payment SDKs (Stripe, Braintree, Adyen) or billing code
+- LLM API usage (OpenAI, Anthropic, Ollama, LangChain), vector stores
 
 ## Stack quick-map
 

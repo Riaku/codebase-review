@@ -299,7 +299,7 @@ def render_report(
 
     cats_label = ", ".join(categories) if categories else "unspecified"
     lines = [
-        f"# Security, Quality and Deployment Review — {repo_name}",
+        f"# Security, quality, and deployment review — {repo_name}",
         "",
         f"**Date:** {date_str} · **Skill:** codebase-review",
         f"**Domains reviewed:** {domains}",
@@ -359,10 +359,10 @@ def render_report(
         lines.append("")
 
     lines.extend([
-        "## Needs-Human Verification",
+        "## Needs-human verification",
         "",
-        "Findings the reviewer could not decide from code alone (runtime config, "
-        "org process, cloud console state). Each needs a human check before sign-off:",
+        "Findings the reviewer could not decide from code alone (runtime configuration, "
+        "organizational process, or cloud console state). Each needs a human check before sign-off:",
         "",
     ])
     if not needs_human:
@@ -376,9 +376,9 @@ def render_report(
     lines.append("")
 
     lines.extend([
-        "## Not Applicable",
+        "## Not applicable",
         "",
-        "Categories/items structurally absent from this stack (listed for coverage "
+        "Categories or items structurally absent from this stack (listed for coverage "
         "completeness): "
         + (", ".join(f"`{s}`" for s in not_applicable) if not_applicable else "none")
         + ".",
@@ -387,7 +387,7 @@ def render_report(
 
     if unknown_slugs:
         lines.extend([
-            "## Dropped Unknown Slugs",
+            "## Dropped unknown slugs",
             "",
             "Reported slugs not owned by the dispatched scope (dropped): "
             + ", ".join(f"`{s}`" for s in unknown_slugs)
@@ -397,7 +397,7 @@ def render_report(
 
     lines.extend([
         "---",
-        "Findings are advisory: a `pass` means no violation was found in the code "
+        "Findings are advisory: a `pass` means the reviewer found no violation in the code "
         "read, not a guarantee. Attribution: original list by @ghumare64; see SOURCES.md.",
         "",
     ])

@@ -3,21 +3,22 @@
 An agent skill that performs a systematic review of a codebase — security
 first, then correctness, performance, spend and operational readiness — fanned
 out to parallel sub-agents. The checklist is
-organised into categories and domains; each item is a small reference file
+organized into categories and domains; each item is a small reference file
 carrying a normative statement in BCP 14 keywords
 (**MUST / MUST NOT / SHOULD / SHOULD NOT / MAY**), a *Why*, a *Detect* line and
 a *References* line.
 
 Use it when asked to review a project for security issues, production
 readiness, deployment concerns, performance or cloud spend, compliance posture,
-or a security audit. The checklist deliberately runs wider than security: about
-four items in ten carry no security category at all, because a review that stops
-at security still ships a service nobody can afford to run or read.
+or a security audit. The checklist deliberately runs wider than security: a
+substantial share of items cover non-security domains such as reliability,
+performance, and cloud spend, because a review that stops at security still
+ships a service nobody can afford to run or read.
 
 ## Install
 
-A skill is a directory with a `SKILL.md` at its root, so installing is a clone or
-a copy into whatever directory your harness reads skills from:
+A skill is a directory with a `SKILL.md` at its root. To install it, clone or
+copy this repository into your harness's skills directory:
 
 ```bash
 npx skills add Riaku/codebase-review      # or your harness's own installer
@@ -27,14 +28,14 @@ git clone https://github.com/Riaku/codebase-review.git \
 ```
 
 There is nothing to build and no service to run: the checklist is plain
-Markdown, and a harness that takes a path rather than a directory can simply be
-pointed at `SKILL.md`.
+Markdown. For a harness that takes a file path rather than a directory, point it
+directly to `SKILL.md`.
 
 **Installing from an archive.** The installer also accepts a direct download URL
 to a `.zip`, `.tar`, `.tar.gz`, `.tgz` or a bare `SKILL.md` — the path for a
-release asset, a mirror, or an offline machine. This skill is 673 files (603
-items plus the manifests, references, scripts and templates), which fits within
-the default 1,000-file archive limit.
+release asset, a mirror, or an offline machine. The repository fits well within
+the default 1,000-file archive limit (run `python3 scripts/check_generated.py`
+for current counts).
 
 ## Usage
 
@@ -66,22 +67,23 @@ phases yourself, since everything is plain Markdown.
 - `bundles/<category>.md` — generated on demand and gitignored, never shipped:
   every item of a category inlined in one file.
 - `references/` — hand-authored reference material: the tooling catalog, the
-  MITRE ATT&CK mapping, platform-hosting notes, the severity rubric and the
-  tree-traversal guide.
+  MITRE ATT&CK mapping, the OWASP Top 10 map (`owasp-top10-map.md`),
+  platform-hosting notes, the severity rubric, and the tree-traversal guide.
 - `templates/` — sub-agent prompt and review-report templates.
-- `scripts/` — stdlib-only Python helpers: `triage.py` (detect domains,
+- `scripts/` — stdlib-only Python helpers, including `triage.py` (detect domains,
   categories, and installed scanners), `prescan.py` (optional read-only stdlib
   config checks + pre-existing `gitleaks`/`trivy` wrappers), `gen_artifacts.py`
   (full or compact/deduped/chunked bundles + `--depth quick|standard|deep`),
   `category_slugs.py` (coverage gate), `merge_findings.py` (deterministic JSONL
-  merge and report rendering), and `check_generated.py` (repo CI gate).
+  merge and report rendering), `check_generated.py` (repo CI gate),
+  `check_links.py` (reference link probe), and `test_scripts.py` (stdlib unit
+  tests).
 
-`bundles/` is **generated on demand and not committed** — run
-`python3 scripts/gen_artifacts.py` (or with `--compact --dedupe --max-items 30`)
-when you want category bundles in one read. All scripts use Python 3 stdlib only
-and are optional: the checklist still works without Python or external scanners.
-`issues/`, `categories/` and `domains/` are authored end to end — no item
-carries a nav footer, no category carries an item list.
+Run `python3 scripts/gen_artifacts.py` (or add `--compact --dedupe --max-items 30`)
+to generate category bundles locally for single-read reviews. All scripts use
+Python 3 stdlib only and are optional: the checklist still works without Python
+or external scanners. `issues/`, `categories/`, and `domains/` are authored end
+to end — no item carries a nav footer, and no category carries an item list.
 
 ## Contributing
 
@@ -89,18 +91,18 @@ See `AGENTS.md` for the required workflow (branch per change, PR-only to
 `main`, pre-PR gate). The rules in brief:
 
 ```bash
-python3 scripts/check_generated.py   # the whole gate — must exit 0
+python3 scripts/check_generated.py   # the whole gate — exits 0 on success
 ```
 
 It validates every item's frontmatter and fails if a generated bundle has been
 committed. The success line reads `items-valid: … ; no generated or installed
-artifacts tracked`.
+artifacts tracked; routing: 0 orphans, 0 dead routes, 0/0 stranded-pair budget`.
 
 ## Sources
 
 Full attribution in `SOURCES.md`.
 
-## Licence
+## License
 
 [MIT](LICENSE.md). Provenance of the sources this corpus derives from is in
 [SOURCES.md](SOURCES.md), and each item cites its own references.

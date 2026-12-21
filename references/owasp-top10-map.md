@@ -1,14 +1,15 @@
-# OWASP Coverage Map
+# OWASP coverage map
 
-Which items carry each control on the three OWASP lists this skill tracks, and how firmly.
-Coverage is judged by **obligation** — what an item's statement actually requires — not by the
-citation strings in its `**References:**` line, which can be inherited from a bulk import or
-attached to the wrong item. A control is covered when at least one item states an obligation
-that would prevent it, and strengthened when several items cover different layers: the rule,
-the test that proves it, and the detection that catches it in production.
+This map records which checklist items cover each control across the OWASP lists
+this skill tracks, and at what keyword strength. Judge coverage by
+**obligation** — what an item's statement requires — rather than by citation
+strings in its `**References:**` line, which can drift across imports or attach
+to the wrong item. A control has coverage when at least one item states an
+obligation that prevents it, and stronger coverage when multiple items span the
+rule, the test that proves it, and the detection that catches it in production.
 
 Versions tracked: **OWASP Top 10 (2021)**, **OWASP API Security Top 10 (2023)**,
-**OWASP Top 10 for LLM Applications (2025)**. Item count: 601. Last verified: 2026-12-21.
+and **OWASP Top 10 for LLM Applications (2025)**.
 
 ## OWASP Top 10 (2021)
 
@@ -28,7 +29,7 @@ Versions tracked: **OWASP Top 10 (2021)**, **OWASP API Security Top 10 (2023)**,
 
 `fail-secure-configuration` · `business-logic-bypass`
 
-Process-only design items (threat modeling, abuse cases) were pruned as non-codebase; the remaining code-level carriers above enforce fail-secure defaults and business-logic invariants.
+Code-level items enforce fail-secure defaults and business-logic invariants; process-only design activities (such as threat modeling and abuse cases) sit outside static codebase scope.
 
 ### A05:2021 Security Misconfiguration — MUST
 
@@ -46,13 +47,13 @@ Process-only design items (threat modeling, abuse cases) were pruned as non-code
 
 `insecure-deserialization` · `dependency-confusion` · `artifact-integrity-verification` · `build-provenance-attestation` · `ci-action-pinning` · `subresource-integrity`
 
-The application half (deserialization, dependency confusion) was cited; the build and artifact half above was not.
+These items cover both application-layer integrity (deserialization and dependency confusion) and build or artifact integrity (provenance, signing, action pinning, and subresource integrity).
 
 ### A09:2021 Security Logging and Monitoring Failures — MUST
 
 `audit-logs` · `k8s-api-audit-logging` · `management-plane-activity-alerting` · `runtime-threat-detection` · `object-level-data-access-logging`
 
-No primary logging or alerting item cited this control before; the two items that did were about cache write policy and cost alarms.
+These items cover primary security logging, cluster audit trails, management-plane alerting, runtime threat detection, and object-level data access logging.
 
 ### A10:2021 Server-Side Request Forgery — MUST
 
@@ -68,7 +69,7 @@ No primary logging or alerting item cited this control before; the two items tha
 
 `mfa` · `brute-force-protection` · `jwt-expiry` · `session-fixation` · `account-enumeration`
 
-Coverage is spread across the JWT, session, and credential cluster rather than concentrated in one authentication item.
+Coverage spans the JWT, session, and credential items rather than sitting in a single authentication rule.
 
 ### API3:2023 Broken Object Property Level Authorization — MUST
 
@@ -82,7 +83,7 @@ Coverage is spread across the JWT, session, and credential cluster rather than c
 
 `api-gateway-missing-authorizers` · `rbac` · `http-method-semantics`
 
-No item is titled after this control; the route-level default-deny rule in the first item is the control.
+Route-level default-deny enforcement in `api-gateway-missing-authorizers`, together with RBAC and HTTP method semantics, enforces this control.
 
 ### API6:2023 Unrestricted Access to Sensitive Business Flows — MUST
 
@@ -118,7 +119,7 @@ No item is titled after this control; the route-level default-deny rule in the f
 
 `model-artifact-integrity` · `mcp-plugin-trust` · `model-version-pinning`
 
-Weight-level tampering is covered only through artifact integrity and version pinning, not by a rule about backdoored weights.
+Artifact integrity and version pinning cover substitution and tampering, rather than a dedicated rule for backdoored model weights.
 
 ### LLM04:2025 Data and Model Poisoning — MUST
 
@@ -136,44 +137,47 @@ Weight-level tampering is covered only through artifact integrity and version pi
 
 `system-prompt-extraction`
 
-One item, SHOULD-strength: it governs what may be placed in a prompt, not whether the prompt itself is treated as confidential.
+Currently covered only at SHOULD strength: `system-prompt-extraction` governs what you can place in a prompt, not whether the system treats the prompt itself as confidential.
 
 ### LLM08:2025 Vector and Embedding Weaknesses — MUST
 
 `vector-retrieval-authorization` · `embedding-inversion-vector-stores` · `rag-poisoning`
 
-Retrieval-time authorization (`vector-retrieval-authorization`) was the missing half; the item was added with this map.
+These items pair retrieval-time authorization (`vector-retrieval-authorization`) with embedding-inversion and RAG-poisoning defenses.
 
 ### LLM09:2025 Misinformation — MUST
 
 `llm-answer-grounding`
 
-No item covered this control before (`llm-answer-grounding`, added with this map). It is the only control on any of the three lists that had no carrier at all. Human sign-off before an irreversible agent action is carried by `agent-hitl-approval`; for user-facing claims this item requires withholding instead of review.
+`llm-answer-grounding` requires withholding ungrounded user-facing claims; `agent-hitl-approval` separately covers human sign-off before irreversible agent actions.
 
 ### LLM10:2025 Unbounded Consumption — MUST
 
 `llm-denial-of-wallet` · `context-windows`
 
-Spend and context limits are covered at the code level; inference-API model extraction throttling is an operational/gateway control outside static codebase scope.
+These items enforce spend and context limits in code; inference-API model extraction throttling is an operational gateway control outside static codebase scope.
 
 ## Soft spots
 
-- **A06 fixed versions.** `dependency-vulnerabilities` requires scanning and `patch-management-sla`
-  bounds time-to-fix, but nothing binds a resolved version to an advisory's `Fixed in` field:
-  no item forbids shipping a lockfile that pins a below-fix version of a known-vulnerable package.
-- **LLM07** is a single SHOULD-strength item about prompt content. If a deployment treats the
-  system prompt as an asset (routing rules, guard logic, tenant configuration), there is no rule
-  requiring it to survive disclosure.
-- **LLM03 weights.** Provenance and pinning catch substitution, but a backdoored first-party
-  fine-tune is only caught by evaluation, and no item requires adversarial evaluation of a model
-  before promotion.
+- **A06 fixed versions.** `dependency-vulnerabilities` requires scanning and
+  `patch-management-sla` bounds time to fix, but no item binds a resolved
+  lockfile version to an advisory's `Fixed in` field or forbids pinning a
+  below-fix version of a known-vulnerable package.
+- **LLM07 system prompt confidentiality.** Currently covered only at SHOULD
+  strength via `system-prompt-extraction`, which governs prompt contents. If a
+  deployment treats the system prompt as a sensitive asset (routing rules, guard
+  logic, or tenant configuration), no item requires it to survive disclosure.
+- **LLM03 weights.** Provenance and pinning catch substitution, but only
+  evaluation catches a backdoored first-party fine-tune, and no item requires
+  adversarial evaluation of a model before promotion.
 - **API inventory.** `openapi-specs` and `contract-testing` cover the declared
-  surface; nothing in the catalog enumerates shadow endpoints that never made it into a spec.
+  surface; no item in the catalog enumerates shadow endpoints omitted from a
+  specification.
 
 ## Maintaining this map
 
-When an item is added, renamed, or split, update its control line here in the same change — a
-slug that no longer exists is a broken map, and `scripts/check_generated.py` does not catch it.
-Re-audit a list by reading each item's statement against the control definition; do not audit by
-grepping `References`, which is how the citation defects in this map accumulated in the first
-place.
+When you add, rename, or split an item, update its control line here in the same
+change — a stale slug breaks this map, and `scripts/check_generated.py` does not
+check it. Re-audit a list by reading each item's statement against the control
+definition; do not audit by grepping `References`, because inherited or
+misattached citations do not guarantee obligation coverage.
