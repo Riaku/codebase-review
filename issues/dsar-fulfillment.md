@@ -9,6 +9,6 @@ domains: [governance]
 
 **Why:** Inability to fulfill DSARs violates GDPR Articles 15/17 and invites regulatory enforcement and subject complaints.
 
-**Detect:** grep for missing DSAR endpoints or deletion jobs; check `dsar`, `right_to_erasure`, `data_export` handlers, SLA timers absent; review export coverage against the datastore inventory (the Art. 20 export must cover provided data while the Art. 15 response covers activity/logs/derived records) and confirm the self-service export is access-controlled.
+**Detect:** grep for missing DSAR endpoints or deletion jobs; check `dsar`, `right_to_erasure`, `data_export` handlers, SLA timers absent; review export coverage against the datastore inventory (the Art. 20 export must cover provided data while the Art. 15 response covers activity/logs/derived records) and confirm the self-service export is access-controlled. Also check: [ccpa-cpra] grep for "CCPA", "Do Not Sell", "opt_out", "deletion request" handlers; missing request routing, service-provider contract clauses, GPC signal support.
 
 **References:** GDPR Art. 15, GDPR Art. 17, GDPR Art. 20 (portability), GDPR Art. 12(3), ISO 27701 §9, DSAR platform docs

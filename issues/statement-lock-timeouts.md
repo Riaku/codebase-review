@@ -9,7 +9,7 @@ domains: [data]
 
 **Why:** Without a lock timeout, a query queues behind long-running DDL and piles up waiting sessions until the pool collapses. Without a statement timeout, a runaway full-table scan from a bad ORM query pegs CPU and starves latency-sensitive traffic indefinitely.
 
-**Detect:** Grep Postgres configs and pool settings (PgBouncer per-user pools, JDBC `options=-c statement_timeout=...`) for the two keys. If OLTP and reporting roles share identical or absent timeouts, the setting was never considered per workload.
+**Detect:** Grep Postgres configs and pool settings (PgBouncer per-user pools, JDBC `options=-c statement_timeout=...`) for the two keys. If OLTP and reporting roles share identical or absent timeouts, the setting was never considered per workload. Also check: [idle-in-transaction-monitoring] Check `postgresql.conf` and per-role `ALTER ROLE ... SET` for the unsafe default `idle_in_transaction_session_timeout = 0` or its absence. Verify runbooks query `pg_stat_activity` for long-lived `idle in transaction`...
 
 **Bad:**
 ```ini

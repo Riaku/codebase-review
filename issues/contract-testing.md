@@ -9,6 +9,6 @@ domains: [backend]
 
 **Why:** Undeclared schema drift lets unauthenticated or malformed payloads cross trust boundaries without detection.
 
-**Detect:** Pact consumer/provider specs, OpenAPI schema validation in CI (`schemathesis`, `dredd`), missing contract checks on internal REST/gRPC services.
+**Detect:** Pact consumer/provider specs, OpenAPI schema validation in CI (`schemathesis`, `dredd`), missing contract checks on internal REST/gRPC services. Also check: [openapi-implementation-drift-check] check CI for contract tests (Dredd, Schemathesis, Prism, schemathesis fuzz mode), response-middleware spec validation, or oasdiff between released spec versions.
 
 **References:** OWASP API Security Top 10 API10:2023 (Unsafe Consumption of APIs), CWE-20, NIST SP 800-218 (SSDF)

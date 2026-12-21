@@ -9,7 +9,7 @@ domains: [data]
 
 **Why:** Without partitioning, retention means `DELETE FROM logs` locking millions of rows while indexes balloon past cache capacity. But a partitioned table whose queries omit the partition key performs worse than an unpartitioned one.
 
-**Detect:** Huge tables with no `PARTITION BY`; queries missing the partition-key predicate (check `EXPLAIN` partitions selected vs total); retention via bulk DELETE instead of `DROP PARTITION`.
+**Detect:** Huge tables with no `PARTITION BY`; queries missing the partition-key predicate (check `EXPLAIN` partitions selected vs total); retention via bulk DELETE instead of `DROP PARTITION`. Also check: [hot-partitions] Look for distributed shard/partition keys built solely from `CURRENT_DATE`, timestamps, or auto-increment IDs with no salting/hash sub-partitioning on high-write tables, and check per-partition write metrics for skew.
 
 **Bad:**
 ```sql
