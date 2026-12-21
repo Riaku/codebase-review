@@ -1,15 +1,15 @@
-# MITRE ATT&CK Reference
+# MITRE ATT&CK reference
 
-Framework: https://attack.mitre.org/ (Enterprise matrix, Cloud matrix:
-https://attack.mitre.org/matrices/enterprise/cloud/)
+Framework: [MITRE ATT&CK](https://attack.mitre.org/) (Enterprise matrix and
+[Cloud matrix](https://attack.mitre.org/matrices/enterprise/cloud/)).
 
-ATT&CK is used in this skill as the adversary-behavior backbone: detection
-and threat-hunting items are written so findings can be tagged with tactic
-IDs for SIEM mapping and coverage review.
+This skill uses ATT&CK as its adversary-behavior backbone. Detection and
+threat-hunting items map findings to tactic IDs for SIEM correlation and
+coverage review.
 
-## Tactic → our detection items
+## Tactic-to-item mapping
 
-| ATT&CK tactic | Our issues |
+| ATT&CK tactic | Checklist issues |
 |---|---|
 | Initial Access (TA0001) | [firewalls](../issues/firewalls.md), [dependency-vulnerabilities](../issues/dependency-vulnerabilities.md), [default-credentials](../issues/default-credentials.md) |
 | Execution (TA0002) | [ci-workflow-script-injection](../issues/ci-workflow-script-injection.md), [os-command-injection](../issues/os-command-injection.md), [dynamic-code-evaluation](../issues/dynamic-code-evaluation.md), [tool-argument-injection](../issues/tool-argument-injection.md) |
@@ -27,10 +27,10 @@ IDs for SIEM mapping and coverage review.
 ## Usage in reviews
 
 - Tag each detection-type finding with the technique ID it maps to
-  (e.g. `T1552.005 — credentials in cloud storage`) when the target org
-  runs ATT&CK-mapped SIEM content.
-- Coverage review: after a review, count which tactics have zero items
-  exercised in the target's telemetry — that gap list is a detection-roadmap
-  artifact.
-- Threat modeling should walk relevant tactics from the Cloud matrix for
+  (for example, `T1552.005 — credentials in cloud storage`) when the target
+  organization runs ATT&CK-mapped SIEM content.
+- Run a coverage review after each audit by counting which tactics have zero
+  items exercised in the target's telemetry; use that gap list as a
+  detection-roadmap artifact.
+- Walk relevant tactics from the Cloud matrix during threat modeling for
   internet-facing systems.

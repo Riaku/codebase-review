@@ -1,4 +1,4 @@
-# Security, Quality and Deployment Review — {repo_name}
+# Security, quality, and deployment review — {repo_name}
 
 **Date:** {date} · **Skill:** codebase-review
 **Domains reviewed:** {domains}
@@ -19,37 +19,48 @@
 | Low | {low_count} |
 | Needs-human | {needs_human_count} |
 
+Reviewed {item_count} item(s): {finding_count} finding(s), {needs_human_count} needs-human, {pass_count} pass, {not_applicable_count} not-applicable.
+
 {one-paragraph executive summary: the dominant risks and the single most important
 action}
 
 ## Findings
 
 ### Critical
-- **{slug}** ({category}) — `{file}:{line}`
-  {recommendation citing the issue's MUST wording}
+- **{slug}** ({category}[; by: {producers}]) — `{file}:{line}`
+  [Evidence: {evidence}]
+  {recommendation citing the issue's normative wording}
+  [Related slugs: `{related_slug}`]
+  [Severity conflict: {sev1} vs {sev2} (kept `{kept_sev}`)]
   → details: `issues/{slug}.md`
 
 ### High
-...
+_None._
 
 ### Medium
-...
+_None._
 
 ### Low
-...
+_None._
 
-## Needs-Human Verification
+## Needs-human verification
 
-Findings the reviewer could not decide from code alone (runtime config, org
-process, cloud console state). Each needs a human check before sign-off:
+Findings the reviewer could not decide from code alone (runtime configuration,
+organizational process, or cloud console state). Each needs a human check before
+sign-off:
 
-- **{slug}** ({category}) — {what to check and where}
+- **{slug}** ({category}) — {what to check and where}[ — {verification step}]
 
-## Not Applicable
+## Not applicable
 
-Categories/items structurally absent from this stack (listed for coverage
+Categories or items structurally absent from this stack (listed for coverage
 completeness): {na_summary}
 
+## Dropped unknown slugs
+
+(Optional — emitted when inputs contain slugs outside the dispatched scope.)
+Reported slugs not owned by the dispatched scope (dropped): {unknown_slugs}.
+
 ---
-Findings are advisory: a `pass` means no violation was found in the code read,
-not a guarantee. Attribution: original list by @ghumare64; see SOURCES.md.
+Findings are advisory: a `pass` means the reviewer found no violation in the code
+read, not a guarantee. Attribution: original list by @ghumare64; see SOURCES.md.

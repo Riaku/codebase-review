@@ -13,7 +13,7 @@ metadata:
   attribution: "Full source list in SOURCES.md. Seed: 250-item list by @ghumare64 (https://x.com/ghumare64/status/2111332908657148356); system-design content from Arjay McCandless's Cheat Sheet and Ultimate System Design Playbook; expanded from OWASP/NIST/MITRE/SLSA and vendor platform guides."
 ---
 
-# Codebase Review
+# Codebase review
 
 Reviews a codebase and its deployment against the full item checklist. Each item
 is a small reference file with a normative statement written in BCP 14 keywords
@@ -21,21 +21,24 @@ is a small reference file with a normative statement written in BCP 14 keywords
 categories, and categories into domains so a reviewer only loads what matches
 the target's stack — a Rust backend is never shown frontend rules.
 
-## When to Use
+The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" in this
+document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when,
+and only when, they appear in all capitals, as shown here.
+
+## When to use
 
 - "Review this repo for security issues" / "Is this production-ready?"
 - Pre-launch or pre-deployment audit of a service, app, or infrastructure repo
 - Periodic reliability / compliance posture check
-- Don't use for: fixing one specific known vulnerability (just read that one
+- Don't use for: fixing one specific known vulnerability (read that
   [`issues/<slug>.md`](issues/) file directly), or reviewing code style alone.
 
 ## Workflow
 
 Execute the phases below as an autonomous tree traversal — see
 [`references/tree-traversal.md`](references/tree-traversal.md) for the
-frontier/rounds mental model (same tree-walking shape as the `grilling` skill,
-minus the interview: the frontier is evaluated against the code, not asked to a
-human).
+frontier/rounds model, where each round evaluates the active frontier against
+the codebase and prunes or expands branches based on evidence.
 
 ### Phase 1 — Triage
 
@@ -50,8 +53,8 @@ python3 scripts/triage.py <repo_path>
 Otherwise, inspect the target repo directly (manifests, frameworks, IaC,
 migrations, queue/LLM/payment code), check each domain's `Detection signals` in
 [`domains/`](domains/), and use its `Stack quick-map` to resolve the concrete
-category list. Quick-maps are pointers, not whitelists: an item may declare a
-category its domain's quick-map does not name, so also honour each selected
+category list. Quick-maps are pointers, not allowlists: an item can declare a
+category its domain's quick-map does not name, so also honor each selected
 domain's detection signals for adjacent domains. A line reading
 `+ backend categories` means every category routed by the backend domain's
 quick-map.
@@ -87,12 +90,13 @@ python3 scripts/gen_artifacts.py \
 This writes `bundles/dispatch-plan.json` (mapping each chunk to its bundle path,
 category manifest, and owned slugs), strips `Why:`/`References:` from bundles,
 assigns multi-category items to one owner category, and splits large categories
-into <=30-item chunks so sub-agents do one small read instead of forty to
-ninety. (Bare `python3 scripts/gen_artifacts.py` still builds full bundles.)
+into <=30-item chunks so sub-agents do one small read instead of loading an
+entire large category at once. (Bare `python3 scripts/gen_artifacts.py` still
+builds full bundles.)
 
 For each chunk in `bundles/dispatch-plan.json`, spawn one sub-agent via your
-harness's parallel-task facility (e.g. Hermes `delegate_task`, Claude Code Task
-tool; sequential fallback if none). Fill
+harness's parallel-task facility (for example, Hermes `delegate_task`, Claude
+Code Task tool; sequential fallback if none). Fill
 [`templates/subagent-prompt.md`](templates/subagent-prompt.md) with:
 - `{category}` — the chunk's category name
 - `{bundle_path}` — absolute path to the chunk's bundle file
@@ -146,7 +150,7 @@ is Markdown.
   **BLOCK** (any critical open) / **SHIP-WITH-CONDITIONS** (highs present
   or unresolved needs-human on critical paths) / **SHIP** (clean).
 
-## Category Index
+## Category index
 
 Each category is loaded by every domain listed — a review
 selecting that domain picks the category up through its stack quick-map.
@@ -161,7 +165,7 @@ selecting that domain picks the category up through its stack quick-map.
 | [compliance-privacy](categories/compliance-privacy.md) | [backend](domains/backend.md), [data](domains/data.md), [frontend](domains/frontend.md), [governance](domains/governance.md), [government-compliance](domains/government-compliance.md), [mobile](domains/mobile.md) |
 | [correctness-pitfalls](categories/correctness-pitfalls.md) | [backend](domains/backend.md) |
 | [documentation-quality](categories/documentation-quality.md) | [backend](domains/backend.md) |
-| [email-security](categories/email-security.md) | [backend](domains/backend.md), [governance](domains/governance.md) |
+| [email-security](categories/email-security.md) | [backend](domains/backend.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md) |
 | [multi-tenancy](categories/multi-tenancy.md) | [backend](domains/backend.md), [infrastructure](domains/infrastructure.md) |
 | [observability](categories/observability.md) | [backend](domains/backend.md), [infrastructure](domains/infrastructure.md), [reliability](domains/reliability.md) |
 | [payments-fraud](categories/payments-fraud.md) | [backend](domains/backend.md), [governance](domains/governance.md) |
@@ -169,7 +173,7 @@ selecting that domain picks the category up through its stack quick-map.
 | [scaling-capacity](categories/scaling-capacity.md) | [backend](domains/backend.md), [reliability](domains/reliability.md) |
 | [secrets-crypto](categories/secrets-crypto.md) | [backend](domains/backend.md), [frontend](domains/frontend.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md), [iot-embedded](domains/iot-embedded.md), [mobile](domains/mobile.md) |
 | [security-practices](categories/security-practices.md) | [backend](domains/backend.md), [governance](domains/governance.md) |
-| [supply-chain](categories/supply-chain.md) | [backend](domains/backend.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md), [iot-embedded](domains/iot-embedded.md) |
+| [supply-chain](categories/supply-chain.md) | [backend](domains/backend.md), [frontend](domains/frontend.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md), [iot-embedded](domains/iot-embedded.md) |
 | [testing-strategy](categories/testing-strategy.md) | [backend](domains/backend.md), [data](domains/data.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md) |
 | [third-party-integrations](categories/third-party-integrations.md) | [backend](domains/backend.md) |
 | [web-api-security](categories/web-api-security.md) | [backend](domains/backend.md), [frontend](domains/frontend.md), [infrastructure](domains/infrastructure.md) |
@@ -201,18 +205,15 @@ gaps are).
 
 - Never load every item into one context — triage first; that is the whole
   point of the domain layer.
-- Triage wrong is recoverable: the user can add/remove domains before dispatch.
+- Incorrect triage is recoverable: the user can add/remove domains before dispatch.
 - Findings are advisory. A `pass` verdict means "no violation found in the code
   read", not "guaranteed safe". Ground every finding in a file:line you read.
-- Sub-agents must not modify the target repo. Enforce read-only in the prompt.
+- Sub-agents MUST NOT modify the target repo. Enforce read-only in the prompt.
 - If a category returns zero findings, still report it as reviewed — silence is
   not the same as coverage.
 
 ## Verification
 
-Run [`python3 scripts/check_generated.py`](scripts/check_generated.py) — the
-whole gate. It runs the generator into a throw-away directory, so a malformed
-item fails there with the offending file named, and it fails if any bundle has
-been re-added to git, since generated files in the index are exactly what makes
-the skill expensive to install. Its last line names the counts it saw; read that
-line for the numbers, never a figure remembered from a previous session.
+Run [`python3 scripts/check_generated.py`](scripts/check_generated.py) to
+validate item frontmatter, routing coverage, and untracked generated artifacts.
+See [`AGENTS.md`](AGENTS.md) for the full validation gate and CI checks.

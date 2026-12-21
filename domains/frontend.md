@@ -4,7 +4,7 @@ Browser/client-side code: SPAs, SSR apps, browser-exposed surface.
 
 ## Detection signals
 
-- package.json with react/vue/angular/svelte/next/nuxt
+- `package.json` with React, Vue, Angular, Svelte, Next.js, or Nuxt
 - Browser bundles, HTML templates, hydration code
 
 ## Stack quick-map

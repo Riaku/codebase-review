@@ -3,8 +3,10 @@
 Rules for agents and humans who change this repository.
 
 This repository is a codebase-review checklist that an agent loads as a skill: security first, then correctness, performance, cost and operational readiness.
-`SKILL.md` is the entry point. Requirements below use the BCP 14 keywords MUST,
-MUST NOT, SHOULD, SHOULD NOT and MAY, defined in RFC 2119 and RFC 8174.
+`SKILL.md` is the entry point. The key words "MUST", "MUST NOT", "SHOULD",
+"SHOULD NOT", and "MAY" in this document are to be interpreted as described in
+BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals,
+as shown here.
 
 ## Repository layout
 
@@ -15,7 +17,7 @@ MUST NOT, SHOULD, SHOULD NOT and MAY, defined in RFC 2119 and RFC 8174.
 | `categories/<name>.md` | Category manifest: scope and boundaries. Names no items. |
 | `domains/<name>.md` | Domain manifest: detection signals and stack quick-map. |
 | `bundles/<name>.md` | Generated. Never committed. See [Generated artifacts](#generated-artifacts). |
-| `references/` | Long-form material: tooling catalog, ATT&CK map, platform notes, severity rubric, traversal model. |
+| `references/` | Long-form material: tooling catalog, ATT&CK map, OWASP Top 10 map, platform notes, severity rubric, traversal model. |
 | `templates/` | Sub-agent prompt and review report. |
 | `scripts/` | `gen_artifacts.py` (generator, compact/chunked dispatch planner, format gate), `check_generated.py` (CI gate), `category_slugs.py` (membership & coverage check), `triage.py` (repo triage & tool probe), `prescan.py` (optional deterministic pre-scan), `merge_findings.py` (JSONL merge & report renderer), `check_links.py` (link probe), `test_scripts.py` (stdlib unit tests). |
 
@@ -26,7 +28,7 @@ An item MUST be one file, `issues/<slug>.md`, with four parts:
 1. YAML frontmatter declaring `categories:` and `domains:` as inline lists.
 2. An H1 title.
 3. One statement led by a single BCP 14 keyword, in bold.
-4. Three labelled lines: `**Why:**`, `**Detect:**`, `**References:**`.
+4. Three labeled lines: `**Why:**`, `**Detect:**`, `**References:**`.
 
 ```markdown
 ---
@@ -52,10 +54,10 @@ domains: [infrastructure]
 
 ### Statement
 
-- An item MUST carry exactly one obligation. If `Detect:` would check two
-  different things, write two items.
-- The statement SHOULD stay under 30 words; the corpus median is 19.
-- The title SHOULD stay short; the corpus median is 3 words and most are 1–5.
+- An item MUST carry exactly one obligation. If `Detect:` checks two different
+  things, write two items.
+- The statement SHOULD stay under 30 words.
+- The title SHOULD stay short (1–5 words).
 - `References:` SHOULD list one to four sources.
 - An item MUST read as a rule for any stack. A source MAY be about one language,
   framework or vendor; the rule MUST NOT be.
@@ -107,13 +109,14 @@ Running an installer inside the working tree writes `.agents/` and
 
 - You MUST NOT commit them. They carry a second copy of the corpus and double
   every install.
-- `git add -A` will stage them anyway; check `git status` before you commit.
+- `git add -A` stages them anyway; check `git status` before you commit.
 - The gate fails when either is tracked.
 
 ## Findings format
 
 A sub-agent (or `scripts/prescan.py`) returns one JSON object per line:
-- `fail` / `needs-human`: `slug`, `verdict`, `severity`, `evidence`, `recommendation` (and optional `by`).
+- `fail`: `slug`, `verdict`, `severity`, `evidence`, `recommendation` (and optional `by`).
+- `needs-human`: `slug`, `verdict`, `evidence`, `recommendation` (optional `severity` and `by`).
 - `pass` / `not-applicable`: compact `{"slug": "...", "verdict": "pass|not-applicable"}` (optional `by`).
 
 Lines, not an array, so a truncated reply still delivers what it finished.
@@ -192,11 +195,12 @@ Measure every number you quote. Do not carry a figure from an earlier session.
 
 | Workflow | Trigger | Blocks merge |
 |---|---|---|
-| `validate` | Pull request | Yes |
+| `validate` | Pull request, manual (`workflow_dispatch`) | Yes |
 | `link-check` | Mondays 06:00 UTC, manual | No |
 
-`validate` runs the DCO check, the gate, and two size budgets: `SKILL.md` under
-500 lines, and every item under 1500 words.
+`validate` runs the DCO check, the gate, script unit tests
+(`python3 -m unittest discover -s scripts -p 'test_*.py' -v`), and two size
+budgets: `SKILL.md` under 500 lines, and every item under 1500 words.
 
 When a check fails, read its log. You MUST NOT merge on a red check, and MUST
 NOT re-run one without a change.
