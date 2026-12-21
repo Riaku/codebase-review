@@ -9,6 +9,6 @@ domains: [reliability]
 
 **Why:** Hard-killed workers drop committed-but-unsent transactions and half-written jobs, producing data loss users blame on the service.
 
-**Detect:** `terminationGracePeriodSeconds`, `SIGTERM` handler absent, `preStop` hook missing, `kill -9` in stop scripts.
+**Detect:** `terminationGracePeriodSeconds`, `SIGTERM` handler absent, `preStop` hook missing, `kill -9` in stop scripts. Also check: [connection-draining] `drain_timeout`, `idle_timeout` on Envoy/HAProxy, `notReadyBeforeDrainDelay`, missing `connectionDraining` in cloud LB config.
 
 **References:** Kubernetes termination docs, CWE-404, Google SRE Book

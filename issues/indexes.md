@@ -9,7 +9,7 @@ domains: [data]
 
 **Why:** Missing indexes turn routine lookups into sequential reads; under load this saturates the buffer pool and can cascade into denial of service from what looks like ordinary traffic.
 
-**Detect:** Grep query code for filter columns, then compare against migration files for `CREATE INDEX` / `add_index`. Check slow-query logs and `pg_stat_user_tables.seq_scan` counts.
+**Detect:** Grep query code for filter columns, then compare against migration files for `CREATE INDEX` / `add_index`. Check slow-query logs and `pg_stat_user_tables.seq_scan` counts. Also check: [full-table-scans] In `EXPLAIN` output look for `Seq Scan on <big_table>` with high `rows removed by filter`; monitor `pg_stat_user_tables.seq_scan` growth; flag `SELECT *` without LIMIT and unindexed sort columns (`ORDER BY...; [explain-analyze] Look for queries wrapping columns in functions (`LOWER(email) = ?`, `date(col) = ?`) which defeat indexes; check for implicit casts between int and varchar join keys; require plan output in PR descriptions for new...
 
 **Bad:**
 ```sql

@@ -32,17 +32,9 @@ pointed at `SKILL.md`.
 
 **Installing from an archive.** The installer also accepts a direct download URL
 to a `.zip`, `.tar`, `.tar.gz`, `.tgz` or a bare `SKILL.md` — the path for a
-release asset, a mirror, or an offline machine. Its extractor refuses archives
-with more than 1,000 files by default, and this skill is 1,102 (1,032 items plus
-the manifests, references, scripts and templates), so that path needs the limit
-raised:
-
-```bash
-SKILLS_EXTRACT_MAX_FILES=2000 npx skills add <archive-url>
-```
-
-The `owner/repo` and git-clone paths above have no file-count limit and need no
-override.
+release asset, a mirror, or an offline machine. This skill is 671 files (601
+items plus the manifests, references, scripts and templates), which fits within
+the default 1,000-file archive limit.
 
 ## Usage
 

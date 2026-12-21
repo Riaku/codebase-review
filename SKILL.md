@@ -156,7 +156,7 @@ selecting that domain picks the category up through its stack quick-map.
 | [ai-llm](categories/ai-llm.md) | [backend](domains/backend.md), [data](domains/data.md), [governance](domains/governance.md) |
 | [api-design](categories/api-design.md) | [backend](domains/backend.md) |
 | [authentication](categories/authentication.md) | [backend](domains/backend.md), [mobile](domains/mobile.md) |
-| [authorization-access-control](categories/authorization-access-control.md) | [backend](domains/backend.md), [governance](domains/governance.md), [infrastructure](domains/infrastructure.md) |
+| [authorization-access-control](categories/authorization-access-control.md) | [backend](domains/backend.md), [infrastructure](domains/infrastructure.md) |
 | [cloud-network](categories/cloud-network.md) | [backend](domains/backend.md), [infrastructure](domains/infrastructure.md) |
 | [compliance-privacy](categories/compliance-privacy.md) | [backend](domains/backend.md), [data](domains/data.md), [frontend](domains/frontend.md), [governance](domains/governance.md), [government-compliance](domains/government-compliance.md), [mobile](domains/mobile.md) |
 | [correctness-pitfalls](categories/correctness-pitfalls.md) | [backend](domains/backend.md) |

@@ -9,6 +9,6 @@ domains: [backend]
 
 **Why:** Untyped, swallowed exceptions erase the failure signal, so callers proceed on corrupt state, generic handlers leak stack traces to users, and bugs become undiagnosable.
 
-**Detect:** Bare `except:`/`catch(Exception)`, `except Exception: pass`, `catch {}`, `catch (e) {}`, `.catch(() => {})`, ignored `err != nil`, error logged but flow continues, no custom error classes, missing React error boundary at UI roots.
+**Detect:** Bare `except:`/`catch(Exception)`, `except Exception: pass`, `catch {}`, `catch (e) {}`, `.catch(() => {})`, ignored `err != nil`, error logged but flow continues, no custom error classes, missing React error boundary at UI roots. Also check: [abort-on-unexpected-exception] `catch (Exception`/`except Exception:`/`catch (Throwable` blocks that log and continue instead of rethrowing or aborting the unit of work.
 
 **References:** CWE-390, CWE-209, CWE-703, OWASP ASVS 7.4

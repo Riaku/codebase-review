@@ -9,7 +9,7 @@ domains: [data]
 
 **Why:** Replicas lag by definition. A user who saves a profile and is routed to a replica sees the old data, concludes the save failed, and retries — duplicating records. Auth checks on replicas can honor revoked state for the lag window.
 
-**Detect:** Read/write splitting config audited per query; INSERT-then-SELECT hitting a replica; permission lookups on replicas with no "primary after write" rule.
+**Detect:** Read/write splitting config audited per query; INSERT-then-SELECT hitting a replica; permission lookups on replicas with no "primary after write" rule. Also check: [eventual-consistency] grep for authz/balance queries hitting read replicas, `read_from=secondary`, replication-lag unchecked before decision logic, missing `session=` sticky reads.
 
 **Bad:**
 ```python
