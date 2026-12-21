@@ -9,6 +9,6 @@ domains: [data]
 
 **Why:** Unprotected replication feeds expose entire database contents, including PII, to anyone who can reach the connector port.
 
-**Detect:** grep debezium.properties / connector JSON for `snapshot.mode=never` absent, `sslmode=disable`, hardcoded `database.password`, exposed ports 8081/5432 without TLS.
+**Detect:** grep `debezium.properties` and connector JSON/YAML for `sslmode=disable`, hardcoded `database.password`, superuser replication roles, or unauthenticated Kafka Connect REST ports (`8083`/`8081`).
 
 **References:** OWASP A02 Cryptographic Failures, CWE-319, OWASP Data Validation Cheat Sheet
